@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Segundo Cérebro — demonstração de portfólio de organização pessoal categorizada, com padrões, medicamentos, código e estudo. Dados fictícios.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='white' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='white'/%3E%3C/svg%3E">
+<title>Segundo Cérebro — Demonstração de portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9;--surface:#fff;--surface2:#eef1f4;--ink:#101828;--muted:#5b6b7f;--line:#dde3ea;
+  --teal:#0f766e;--teal2:#14b8a6;--indigo:#4f46e5;--violet:#7c3aed;--amber:#b45309;--amber-soft:#fef3c7;
+  --teal-soft:#ccfbf1;--indigo-soft:#e0e7ff;--rose:#be123c;--rose-soft:#ffe4e6;
+  --dark:#0b1220;--dark2:#111c30;--code-bg:#0d1526;--code-ink:#dbeafe;
+  --shadow:0 24px 60px rgba(16,24,40,.14);--shadow-sm:0 8px 24px rgba(16,24,40,.08);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:40px}
+a{color:var(--teal)}
+h1,h2,h3,h4{line-height:1.12;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--teal2);outline-offset:2px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;border:1px solid transparent;padding:13px 24px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.btn-primary{background:linear-gradient(135deg,var(--teal),#0d9488);color:#fff;box-shadow:0 12px 28px rgba(15,118,110,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(15,118,110,.38)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn-small{padding:8px 15px;font-size:.88rem;border-radius:10px;min-height:38px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--teal-soft);color:var(--teal);border-radius:999px;padding:5px 13px;font-size:.79rem;font-weight:800;letter-spacing:.03em}
+.badge.indigo{background:var(--indigo-soft);color:var(--indigo)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.rose{background:var(--rose-soft);color:var(--rose)}
+.badge.grey{background:var(--surface2);color:var(--muted)}
+.notice{display:flex;gap:11px;align-items:flex-start;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:13px 16px;font-size:.92rem;color:#713f12}
+.notice strong{color:var(--amber)}
+.eyebrow{font-size:.8rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--teal2);margin-bottom:14px}
+.section{padding:84px 0}
+.section-head{max-width:760px;margin-bottom:42px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:900}
+.section-head p{color:var(--muted);font-size:1.08rem;margin-top:14px}
+
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:900;font-size:1.05rem;text-decoration:none}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--teal2),var(--indigo));display:grid;place-items:center;flex:none}
+.brand-mark i{width:15px;height:15px;border:3px solid #fff;border-radius:50%;display:block;position:relative}
+.brand-mark i::after{content:"";position:absolute;inset:3px;background:#fff;border-radius:50%}
+.topnav{display:flex;gap:26px;align-items:center}
+.topnav a{color:#cbd5e1;text-decoration:none;font-weight:600;font-size:.94rem}
+.topnav a:hover{color:#fff}
+.topnav .btn{padding:9px 18px;font-size:.92rem}
+
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(79,70,229,.5),transparent 60%),radial-gradient(800px 460px at 5% 0%,rgba(20,184,166,.42),transparent 58%),linear-gradient(160deg,var(--dark),var(--dark2) 70%);color:#fff;padding:78px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);font-weight:900}
+.hero h1 .grad{background:linear-gradient(92deg,#5eead4,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(1.05rem,2vw,1.24rem);color:#c3cede;margin:20px 0 30px;max-width:35rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.hero .notice{background:rgba(254,243,199,.1);border-color:rgba(253,230,138,.35);color:#fde68a;max-width:35rem}
+.hero .notice strong{color:#fcd34d}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;color:#aebdd2;font-size:.92rem;font-weight:600}
+.hero-points span::before{content:"✓";color:#5eead4;font-weight:900;margin-right:7px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12);margin-top:66px}
+.hero-stat{background:rgba(11,18,32,.55);padding:24px 22px}
+.hero-stat b{display:block;font-size:1.9rem;font-weight:900;letter-spacing:-.02em}
+.hero-stat span{color:#9fb0c7;font-size:.88rem;font-weight:600}
+
+.mock{background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.45);overflow:hidden;transform:perspective(1400px) rotateY(-4deg) rotateX(1.5deg);transition:transform .4s ease}
+.mock:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--surface2);border-bottom:1px solid var(--line)}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:#cbd5e1;display:block}
+.mock-bar i:first-child{background:#fda4af}.mock-bar i:nth-child(2){background:#fcd34d}.mock-bar i:nth-child(3){background:#6ee7b7}
+.mock-url{margin-left:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 12px;font-size:.78rem;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.mock-body{display:grid;grid-template-columns:148px 1fr;min-height:430px}
+.mock-side{background:#0f1a2e;color:#cbd5e1;padding:18px 12px;display:grid;align-content:start;gap:3px}
+.mock-side .who{padding:2px 10px 14px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.mock-side .who b{color:#fff;display:block;font-size:.95rem}
+.mock-side .who span{font-size:.74rem;color:#8fa3bd}
+.mock-side a{display:flex;gap:9px;align-items:center;color:#cbd5e1;text-decoration:none;font-size:.86rem;font-weight:600;padding:8px 10px;border-radius:9px}
+.mock-side a.on{background:rgba(20,184,166,.18);color:#5eead4}
+.mock-side a i{width:7px;height:7px;border-radius:50%;background:#475569;flex:none}
+.mock-side a.on i{background:#2dd4bf}
+.mock-main{padding:20px;background:#f8fafc;display:grid;gap:14px;align-content:start}
+.mock-main h3{font-size:1.12rem}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.mock-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}
+.mock-card .lab{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.mock-card .val{font-size:1.45rem;font-weight:900;margin:2px 0}
+.mock-card .sub{font-size:.78rem;color:var(--muted)}
+.mock-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}
+.mock-panel h4{font-size:.9rem;margin-bottom:10px}
+.mini-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.88rem}
+.mini-row:first-of-type{border-top:0}
+.mini-row .s{color:var(--muted);font-size:.8rem}
+.pill{flex:none;font-size:.74rem;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--teal-soft);color:var(--teal)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill.indigo{background:var(--indigo-soft);color:var(--indigo)}
+.pill.grey{background:var(--surface2);color:var(--muted)}
+
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bento-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);transition:transform .18s ease,border-color .18s ease}
+.bento-card:hover{transform:translateY(-3px);border-color:#b7c8c2}
+.bento-card.wide{grid-column:span 2}
+.bento-card h3{font-size:1.12rem;margin:14px 0 8px}
+.bento-card p{color:var(--muted);font-size:.95rem}
+.icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.25rem;font-weight:900}
+.icon.teal{background:var(--teal-soft);color:var(--teal)}
+.icon.indigo{background:var(--indigo-soft);color:var(--indigo)}
+.icon.amber{background:var(--amber-soft);color:var(--amber)}
+.icon.rose{background:var(--rose-soft);color:var(--rose)}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:700}
+.chip b{color:var(--teal)}
+.bar{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:999px;transition:width .6s ease}
+.bar.low i{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.bar.indigo i{background:linear-gradient(90deg,var(--indigo),var(--violet))}
+.spark{display:flex;align-items:flex-end;gap:5px;height:78px}
+.spark i{flex:1;background:linear-gradient(180deg,var(--teal2),var(--teal));border-radius:5px 5px 0 0;min-height:8px;transition:height .5s ease}
+.spark.indigo i{background:linear-gradient(180deg,#818cf8,var(--indigo))}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.split h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:900}
+.split .intro{color:var(--muted);font-size:1.05rem;margin:16px 0 24px}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.check-list li{display:flex;gap:13px;align-items:flex-start}
+.mark{flex:none;width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:.82rem;font-weight:900;background:var(--teal-soft);color:var(--teal)}
+.mark.todo{background:var(--surface2);color:var(--muted)}
+.mark.doing{background:var(--amber-soft);color:var(--amber)}
+.check-list .t{font-weight:700}
+.check-list .s{color:var(--muted);font-size:.92rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px}
+.panel h3{font-size:1.15rem;margin-bottom:6px}
+.panel .muted,.muted{color:var(--muted)}
+.evidence-cols{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}
+.evidence-box{border-radius:14px;padding:16px;font-size:.94rem}
+.evidence-box.for{background:#ecfdf5;border:1px solid #a7f3d0}
+.evidence-box.against{background:#fff1f2;border:1px solid #fecdd3}
+.evidence-box h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;margin-bottom:7px}
+.strength{display:flex;align-items:center;gap:12px;font-size:.92rem;color:var(--muted);margin:14px 0}
+.strength .bar{flex:1;margin:0}
+.matrix{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}
+.matrix i{aspect-ratio:1;border-radius:6px;background:var(--teal);display:block}
+.matrix i.l1{opacity:.18}.matrix i.l2{opacity:.38}.matrix i.l3{opacity:.58}.matrix i.l4{opacity:.8}.matrix i.l5{opacity:1}
+.matrix i.self{background:var(--indigo);opacity:1}
+
+.arch{background:linear-gradient(165deg,var(--dark),var(--dark2));color:#fff}
+.arch .section-head p{color:#aebdd2}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+.flow-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);padding:22px}
+.flow-card h3{font-size:1.02rem;margin:12px 0 8px}
+.flow-card p{color:#aebdd2;font-size:.92rem}
+.flow-card .mono{font-size:.82em;background:rgba(255,255,255,.09);border-radius:6px;padding:1px 7px;color:#5eead4}
+.flow-arrow{display:grid;place-items:center;color:#2dd4bf;font-size:1.5rem;font-weight:900}
+.arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.arch-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);padding:22px}
+.arch-card h3{font-size:1rem;margin-bottom:8px}
+.arch-card p{color:#aebdd2;font-size:.93rem}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:18px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.65;margin:0;white-space:pre}
+.code-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.code-tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.88rem;color:var(--muted)}
+.code-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.faq{display:grid;gap:12px;max-width:820px;margin:0 auto}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.faq summary{font-weight:800;cursor:pointer;font-size:1.02rem}
+.faq details p{color:var(--muted);margin-top:10px}
+.final-cta{background:radial-gradient(700px 340px at 80% 0%,rgba(79,70,229,.45),transparent 60%),linear-gradient(150deg,#0b3b36,var(--dark2));color:#fff;border-radius:26px;padding:56px;text-align:center}
+.final-cta h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900}
+.final-cta p{color:#c3cede;margin:16px auto 28px;max-width:38rem;font-size:1.05rem}
+footer{padding:38px 0 48px;color:var(--muted);font-size:.92rem;text-align:center}
+
+.demo{display:none}
+.demo.open{display:block}
+.landing.hidden{display:none}
+.demo-top{background:linear-gradient(150deg,var(--dark),var(--dark2));color:#fff;padding:26px 0 30px}
+.demo-top-in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.demo-top h2{font-size:1.7rem;font-weight:900}
+.demo-top p{color:#aebdd2;margin-top:5px}
+.search-box{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search-box input{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:12px 16px;font:inherit;min-width:min(320px,80vw)}
+.search-box input::placeholder{color:#8fa3bd}
+.demo-shell{display:grid;grid-template-columns:252px 1fr;gap:26px;max-width:1220px;margin:0 auto;padding:28px 22px 80px;align-items:start}
+.side{position:sticky;top:86px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+.persona{display:flex;gap:12px;align-items:center;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:13px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),var(--indigo));color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.1rem;flex:none}
+.persona .name{font-weight:900}
+.persona .sub{color:var(--muted);font-size:.82rem}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;border-radius:11px;padding:11px 12px;color:var(--ink);font-weight:700;font-size:.96rem;transition:background .14s ease}
+.nav button:hover{background:var(--surface2)}
+.nav button[aria-current="page"]{background:var(--teal-soft);color:var(--teal)}
+.nav .dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;flex:none}
+.nav button[aria-current="page"] .dot{background:var(--teal)}
+.nav .count{margin-left:auto;background:var(--surface2);color:var(--muted);border-radius:999px;font-size:.74rem;font-weight:800;padding:2px 8px}
+.side .back{margin-top:15px;width:100%}
+.side-note{margin-top:14px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:11px 13px;font-size:.83rem;color:#713f12}
+.main{min-width:0}
+.main-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+.main-head h2{font-size:clamp(1.6rem,3vw,2.15rem);font-weight:900}
+.main-head .sub{color:var(--muted);margin-top:5px;max-width:42rem}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+.card h3{font-size:1.05rem;margin-bottom:7px}
+.stat{font-size:2.05rem;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.stat-label{color:var(--muted);font-size:.84rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.delta{font-size:.85rem;font-weight:800;margin-top:7px}
+.delta.up{color:var(--teal)}.delta.warn{color:var(--amber)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+.list .t{font-weight:700}
+.list .s{color:var(--muted);font-size:.88rem}
+.timeline{list-style:none;margin:0;padding:0 0 0 19px;border-left:2px solid var(--line);display:grid;gap:19px}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid var(--surface)}
+.timeline .when{font-family:"JetBrains Mono",monospace;font-size:.81rem;color:var(--teal);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.79rem;text-transform:uppercase;letter-spacing:.06em}
+.donut-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.legend{display:grid;gap:8px;font-size:.92rem}
+.legend span{display:flex;gap:9px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:4px;display:block;flex:none}
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kanban-col{background:var(--surface2);border-radius:14px;padding:14px}
+.kanban-col h4{font-size:.86rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:12px}
+.task-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.task-card .t{font-weight:700;font-size:.94rem}
+.task-card .s{color:var(--muted);font-size:.83rem;margin-top:3px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.88rem;color:var(--muted)}
+.filters button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.search-input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:inherit;background:var(--surface);margin-bottom:14px}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chat{display:grid;gap:10px}
+.msg{max-width:86%;border-radius:15px;padding:12px 15px;font-size:.95rem}
+.msg.user{justify-self:end;background:linear-gradient(135deg,var(--teal),#0d9488);color:#fff;border-bottom-right-radius:5px}
+.msg.bot{justify-self:start;background:var(--surface2);border-bottom-left-radius:5px}
+.range-row{display:grid;grid-template-columns:130px 1fr 44px;gap:14px;align-items:center;margin:13px 0;font-weight:700;font-size:.93rem}
+.range-row output{text-align:right;font-family:"JetBrains Mono",monospace}
+input[type="range"]{width:100%;accent-color:var(--teal)}
+.feedback{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.feedback .q{font-size:.9rem;color:var(--muted)}
+.empty{border:1.5px dashed #c3cedb;border-radius:14px;padding:30px 22px;text-align:center;color:var(--muted);background:#fbfcfd}
+.empty b{color:var(--ink);display:block;font-size:1.02rem;margin-bottom:5px}
+.skeleton{display:grid;gap:11px}
+.skeleton i{display:block;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--surface2),#e2e8f0,var(--surface2));background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+.footer-note{margin-top:42px;color:var(--muted);font-size:.9rem;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:13px;padding:13px 20px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:80;max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:1020px){
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:1fr}
+  .flow-arrow{transform:rotate(90deg);padding:2px 0}
+  .arch-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .topnav a:not(.btn){display:none}
+  .hero{padding-top:48px}
+  .hero-grid,.split{grid-template-columns:1fr;gap:36px}
+  .mock{transform:none}
+  .mock-body{grid-template-columns:1fr}
+  .mock-side{display:flex;flex-wrap:wrap;align-items:center}
+  .mock-side .who{border:0;margin:0;padding:2px 8px}
+  .section{padding:58px 0}
+  .demo-shell{grid-template-columns:1fr;gap:16px;padding-top:18px}
+  .side{position:static}
+  .nav{display:flex;flex-wrap:wrap}
+  .nav button{width:auto;border:1px solid var(--line);padding:9px 13px}
+  .nav .count{display:none}
+  .grid-2,.grid-3,.grid-4,.kanban{grid-template-columns:1fr}
+  .evidence-cols{grid-template-columns:1fr}
+  .final-cta{padding:38px 24px}
+  .msg{max-width:100%}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+  td{border:0;padding:4px 0}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:1fr}
+  .bento-card.wide{grid-column:span 1}
+  .mock-cards{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .range-row{grid-template-columns:96px 1fr 38px}
+}
+</style>
+</head>
+<body>
+<div class="landing" id="landing">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><i></i></span>Segundo Cérebro</a>
+    <nav class="topnav" aria-label="Seções da apresentação">
+      <a href="#recursos">Recursos</a>
+      <a href="#padroes">Padrões</a>
+      <a href="#arquitetura">Arquitetura</a>
+      <a href="#seguranca">Segurança</a>
+      <button class="btn btn-primary" type="button" data-open-demo>Ver demonstração</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Projeto de portfólio · organização pessoal</p>
+        <h1>Sua vida em categorias, <span class="grad">não numa lista infinita.</span></h1>
+        <p class="lede">O Segundo Cérebro organiza humor, medicamentos, tarefas, código, estudo e pentest em áreas separadas — e compara seus registros para mostrar padrões com evidência, contraexemplo e incerteza, em vez de só guardar anotação solta.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" type="button" data-open-demo>Ver demonstração interativa →</button>
+          <a class="btn btn-light" href="https://github.com/jackelinechristina" target="_blank" rel="noopener noreferrer">GitHub da autora</a>
+        </div>
+        <div class="notice" role="note"><span aria-hidden="true">⚠</span><p><strong>Dados fictícios.</strong> A persona Marina, os medicamentos e todos os registros desta página são inventados para demonstração. Nada aqui é dado real de ninguém, e o app não substitui cuidado médico.</p></div>
+        <div class="hero-points"><span>Sem cadastro para testar</span><span>8 áreas categorizadas</span><span>Cofre cifrado por desenho</span><span>PWA no celular e no PC</span></div>
+      </div>
+      <div class="mock" aria-label="Prévia fictícia do painel do Segundo Cérebro">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">segundo-cerebro · demonstração</span></div>
+        <div class="mock-body">
+          <div class="mock-side">
+            <div class="who"><b>Marina</b><span>persona fictícia</span></div>
+            <a class="on" href="#inicio"><i></i>Hoje</a>
+            <a href="#recursos"><i></i>Humor</a>
+            <a href="#recursos"><i></i>Medicamentos</a>
+            <a href="#recursos"><i></i>Organização</a>
+            <a href="#recursos"><i></i>Código e estudo</a>
+            <a href="#recursos"><i></i>Pentest</a>
+            <a href="#padroes"><i></i>Padrões</a>
+            <a href="#seguranca"><i></i>Dados</a>
+          </div>
+          <div class="mock-main">
+            <h3>Bom dia, Marina <span class="badge">demo</span></h3>
+            <div class="mock-cards">
+              <div class="mock-card"><div class="lab">Humor</div><div class="val">8/10</div><div class="sub">sono de 7h30</div></div>
+              <div class="mock-card"><div class="lab">Próxima dose</div><div class="val">12:30</div><div class="sub">Medicamento B</div></div>
+              <div class="mock-card"><div class="lab">Tarefas</div><div class="val">3 de 5</div><div class="sub">restam 2 hoje</div></div>
+            </div>
+            <div class="mock-panel">
+              <h4>Humor e sono — últimos 14 dias (fictício)</h4>
+              <svg viewBox="0 0 320 92" width="100%" height="92" role="img" aria-label="Gráfico fictício de humor subindo ao longo de duas semanas">
+                <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".38"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,66 L26,58 L52,72 L78,48 L104,60 L130,34 L156,50 L182,30 L208,44 L234,24 L260,38 L286,20 L320,28 L320,92 L0,92 Z" fill="url(#areaGrad)"/>
+                <path d="M0,66 L26,58 L52,72 L78,48 L104,60 L130,34 L156,50 L182,30 L208,44 L234,24 L260,38 L286,20 L320,28" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="286" cy="20" r="5" fill="#4f46e5"/><circle cx="130" cy="34" r="4" fill="#0f766e"/>
+              </svg>
+            </div>
+            <div class="mock-panel">
+              <div class="mini-row"><div><b>Medicamento A — manhã</b><div class="s">08:00 · confirmado às 08:04</div></div><span class="pill">feito</span></div>
+              <div class="mini-row"><div><b>Estoque do Medicamento A</b><div class="s">12 unidades · cerca de 6 dias</div></div><span class="pill warn">providenciar refil</span></div>
+              <div class="mini-row"><div><b>Padrão em destaque</b><div class="s">Sono curto antes de dias de humor mais baixo</div></div><span class="pill indigo">força 72%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b data-count="8">0</b><span>áreas categorizadas</span></div>
+      <div class="hero-stat"><b data-count="100">0</b><span>trechos básicos de Python na biblioteca</span></div>
+      <div class="hero-stat"><b data-count="256">0</b><span>bits de cifra AES-GCM no cofre</span></div>
+      <div class="hero-stat"><b data-count="0">0</b><span>senhas enviadas ao servidor</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="recursos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Recursos</p>
+      <h2>Cada coisa na sua caixinha</h2>
+      <p>Em vez de uma tela com tudo misturado, cada assunto tem área própria, com o nível de detalhe certo para aquele momento do dia. Você acha o que procura sem caçar numa lista infinita.</p>
+    </div>
+    <div class="bento">
+      <article class="bento-card wide reveal">
+        <div class="icon teal" aria-hidden="true">◎</div>
+        <h3>Hoje, sem abrir área por área</h3>
+        <p>O painel do dia junta próxima dose, humor, sono, tarefas e o padrão em destaque. Você bate o olho e sabe onde está — o detalhe continua guardado na área certa.</p>
+        <div class="chip-row"><span class="chip">Próxima dose <b>12:30</b></span><span class="chip">Humor <b>8/10</b></span><span class="chip">Tarefas <b>3 de 5</b></span></div>
+      </article>
+      <article class="bento-card reveal">
+        <div class="icon indigo" aria-hidden="true">◐</div>
+        <h3>Humor e sono</h3>
+        <p>Registro acolhedor, diário e comparação com o seu próprio normal — sem rótulo e sem acusação.</p>
+        <div class="spark indigo" style="margin-top:16px" aria-hidden="true"><i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:74%"></i><i style="height:56%"></i><i style="height:86%"></i><i style="height:68%"></i><i style="height:80%"></i></div>
+      </article>
+      <article class="bento-card reveal">
+        <div class="icon amber" aria-hidden="true">◷</div>
+        <h3>Medicamentos</h3>
+        <p>Um cadastro com vários horários, confirmação em um toque e estoque contado por dose, com aviso de refil em contagem regressiva.</p>
+        <div class="bar low"><i style="width:24%"></i></div>
+        <p style="margin-top:8px;font-size:.88rem">Medicamento A: cerca de <b>6 dias</b> de estoque</p>
+      </article>
+      <article class="bento-card reveal">
+        <div class="icon teal" aria-hidden="true">▦</div>
+        <h3>Organização</h3>
+        <p>Tarefas por categoria, projetos com progresso e âncoras do dia para o horário ter pontos fixos.</p>
+        <div class="bar"><i style="width:70%"></i></div>
+        <p style="margin-top:8px;font-size:.88rem">Portfólio pessoal: <b>70%</b></p>
+      </article>
+      <article class="bento-card reveal">
+        <div class="icon indigo" aria-hidden="true">&lt;/&gt;</div>
+        <h3>Código e estudo</h3>
+        <p>Cofre de trechos, comandos frequentes, biblioteca de 100 códigos básicos em Python e trilha de lições uma por vez.</p>
+        <div class="chip-row"><span class="chip">Python</span><span class="chip">React</span><span class="chip">APIs</span><span class="chip">Git</span></div>
+      </article>
+      <article class="bento-card reveal">
+        <div class="icon rose" aria-hidden="true">⌖</div>
+        <h3>Pentest em laboratório</h3>
+        <p>Checklist de estudo em ambiente próprio e isolado, uma ferramenta por vez: nome, fase, comando básico e cuidado.</p>
+        <div class="bar indigo"><i style="width:45%"></i></div>
+        <p style="margin-top:8px;font-size:.88rem">Laboratório: <b>5 de 11</b> passos</p>
+      </article>
+      <article class="bento-card wide reveal">
+        <div class="icon teal" aria-hidden="true">≋</div>
+        <h3>Padrões que mostram o trabalho</h3>
+        <p>Coleções de registros viram comparação: o que se repete, o que muda, onde está a exceção. Cada padrão sugerido carrega evidência, contraexemplo, força e incerteza — e o seu retorno calibra a próxima leitura.</p>
+        <div class="chip-row"><span class="chip">“comparei e destravou” <b>×4</b></span><span class="chip">“cabeça mais quieta” <b>×3</b></span><span class="chip">“um passo de cada vez” <b>×3</b></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="padroes" style="padding-top:10px">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Motor de padrões</p>
+      <h2>Comparar acalma mais do que concluir</h2>
+      <p class="intro">A ideia central do projeto: você joga uma coleção de registros — dias, frases do diário, noites de sono, tarefas — e o app encontra o que eles têm em comum, quantifica a repetição e mostra também onde a regra quebra. Quem interpreta é você.</p>
+      <ul class="check-list">
+        <li><span class="mark">1</span><div><div class="t">Evidência ao lado da conclusão</div><div class="s">Cada padrão mostra os registros que sustentam e os que contradizem, lado a lado.</div></div></li>
+        <li><span class="mark">2</span><div><div class="t">Força e incerteza explícitas</div><div class="s">Amostra pequena aparece como amostra pequena. Nada de porcentagem fingindo certeza.</div></div></li>
+        <li><span class="mark">3</span><div><div class="t">Seu retorno calibra</div><div class="s">“Faz sentido”, “não combina” e “quero mais dados” ajustam a próxima comparação ao seu jeito de perceber.</div></div></li>
+      </ul>
+    </div>
+    <div class="panel reveal" aria-label="Exemplo fictício de cartão de evidência de padrão">
+      <span class="badge indigo">cartão de evidência · fictício</span>
+      <h3 style="margin-top:13px">Sono curto aparece antes de dias de humor mais baixo</h3>
+      <div class="evidence-cols">
+        <div class="evidence-box for"><h4>O que sustenta</h4><p>9 de 12 dias comparados: nas noites abaixo de 6h30, o humor do dia seguinte ficou entre 5 e 6.</p></div>
+        <div class="evidence-box against"><h4>Contraexemplo</h4><p>2 dias quebram a regra: sono curto e humor 8, ambos em fim de semana sem compromisso cedo.</p></div>
+      </div>
+      <div class="strength"><span>Força na amostra</span><span class="bar"><i style="width:72%"></i></span><strong>72%</strong></div>
+      <p class="muted"><b>Incerteza:</b> amostra pequena e sem separar dia útil de fim de semana. Associação não é causa.</p>
+      <div class="matrix" aria-hidden="true">
+        <i class="self"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l2"></i>
+        <i class="l4"></i><i class="self"></i><i class="l3"></i><i class="l5"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i>
+        <i class="l2"></i><i class="l3"></i><i class="self"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i><i class="l3"></i>
+        <i class="l3"></i><i class="l5"></i><i class="l2"></i><i class="self"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i>
+      </div>
+      <p class="muted" style="margin-top:10px;font-size:.88rem">Matriz de semelhança entre dias: quanto mais forte a cor, mais parecidos os registros.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section arch" id="arquitetura">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Arquitetura</p>
+      <h2>Como a versão pessoal funciona</h2>
+      <p>Esta página é só a vitrine. O app de verdade é um PWA com cofre cifrado: o aparelho cifra, o servidor guarda o pacote fechado e a senha nunca sai da sua mão.</p>
+    </div>
+    <div class="flow reveal">
+      <article class="flow-card"><div class="icon teal" aria-hidden="true">▣</div><h3>1 · Você registra</h3><p>Humor, medicamento, tarefa ou código entram pelo celular ou pelo PC, na área categorizada certa.</p></article>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <article class="flow-card"><div class="icon indigo" aria-hidden="true">⚿</div><h3>2 · O aparelho cifra</h3><p>A chave nasce da sua senha com <span class="mono">PBKDF2</span> e o cofre é fechado com <span class="mono">AES-256-GCM</span> antes de sair do aparelho.</p></article>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <article class="flow-card"><div class="icon amber" aria-hidden="true">☁</div><h3>3 · O servidor guarda o pacote</h3><p>Um Worker recebe só o pacote cifrado e uma prova de acesso derivada. Sem a senha, o conteúdo é ilegível.</p></article>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <article class="flow-card"><div class="icon rose" aria-hidden="true">⇄</div><h3>4 · Sincroniza cifrado</h3><p>O outro aparelho baixa o pacote, você digita a senha e ele abre localmente. O servidor nunca vê o conteúdo aberto.</p></article>
+    </div>
+    <div class="arch-grid">
+      <article class="arch-card reveal"><h3>PWA, sem loja de aplicativos</h3><p>Instala pela tela inicial do iPhone ou do Android, abre rápido e funciona como app — sem depender de aprovação de loja.</p></article>
+      <article class="arch-card reveal"><h3>Diário sem API externa</h3><p>A conversa de apoio da área Humor roda com regras locais no aparelho. Texto íntimo não é enviado para serviço de IA nenhum.</p></article>
+      <article class="arch-card reveal"><h3>Exportável e apagável</h3><p>Backup cifrado com senha própria, exportação dos seus dados e exclusão do cofre. O dado é seu, não refém da plataforma.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="seguranca">
+  <div class="wrap split">
+    <div class="panel reveal">
+      <div class="code-tabs" role="tablist" aria-label="Exemplos de código do projeto">
+        <button type="button" role="tab" aria-selected="true" data-code-tab="cofre">Cofre cifrado</button>
+        <button type="button" role="tab" aria-selected="false" data-code-tab="padrao">Cartão de padrão</button>
+        <button type="button" role="tab" aria-selected="false" data-code-tab="dose">Dose e estoque</button>
+      </div>
+      <pre id="codePreview" aria-live="polite"></pre>
+      <p class="muted" style="margin-top:14px;font-size:.9rem">Trechos ilustrativos do desenho técnico, simplificados para leitura. O código completo da demo está nesta página.</p>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Segurança e limites</p>
+      <h2>Privacidade como requisito, não como enfeite</h2>
+      <p class="intro">Dado de saúde e diário são sensíveis. O desenho parte disso: cifra no aparelho, senha fora do servidor, conversa local e limites ditos em voz alta.</p>
+      <ul class="check-list">
+        <li><span class="mark">✓</span><div><div class="t">Senha nunca enviada</div><div class="s">O servidor recebe prova derivada e pacote cifrado. Não existe “esqueci a senha” que abra seu cofre por você.</div></div></li>
+        <li><span class="mark">✓</span><div><div class="t">Nenhuma orientação inventada</div><div class="s">O app lembra horário e conta estoque. Ele não sugere dose, não diagnostica e não declara estado de ninguém.</div></div></li>
+        <li><span class="mark">✓</span><div><div class="t">Demo separada do uso real</div><div class="s">Esta vitrine usa persona inventada e não acessa cofre, conta ou dado de nenhuma pessoa.</div></div></li>
+        <li><span class="mark">✓</span><div><div class="t">Limites honestos</div><div class="s">Protótipo de portfólio em evolução: não é produto multiusuário e não substitui cuidado médico.</div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:6px">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2>O que costumam perguntar</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Preciso criar conta para testar?</summary><p>Não. A demonstração abre direto, com dados fictícios já preenchidos. Cadastro e cofre pessoal fazem parte da versão de uso real, que continua privada.</p></details>
+      <details><summary>Os dados da demo são de alguém de verdade?</summary><p>Não. Marina é uma persona inventada e todos os registros — humor, medicamentos, tarefas, padrões — foram criados só para mostrar o formato e as interações.</p></details>
+      <details><summary>O app substitui acompanhamento médico?</summary><p>Não. Ele organiza registros e comparações para você levar informação melhor para quem cuida de você. Diagnóstico, dose e decisão clínica continuam com profissionais de saúde.</p></details>
+      <details><summary>Por que separar em tantas áreas?</summary><p>Porque misturar tudo numa lista só cansa e esconde o que importa. Com áreas categorizadas, cada assunto tem seu espaço, seu ritmo e seu nível de detalhe — e o painel Hoje junta só o resumo.</p></details>
+      <details><summary>Quais tecnologias o projeto usa?</summary><p>Na versão pessoal: PWA com HTML, CSS e JavaScript, WebCrypto para AES-256-GCM e PBKDF2 no aparelho, Cloudflare Workers e D1 guardando apenas o pacote cifrado. Esta demo é uma página estática autocontida.</p></details>
+    </div>
+    <div class="final-cta reveal" style="margin-top:64px">
+      <h2>Veja funcionando, sem cadastro</h2>
+      <p>Entre na demonstração, confirme uma dose fictícia, filtre a biblioteca de código, responda a um cartão de padrão e navegue pelas oito áreas do jeito que uma pessoa usaria no dia a dia.</p>
+      <button class="btn btn-light" type="button" data-open-demo>Abrir a demonstração →</button>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p><b>Segundo Cérebro</b> · demonstração de portfólio com dados fictícios · não substitui cuidado médico</p>
+    <p style="margin-top:6px">Feito com HTML, CSS e JavaScript nesta página. <a href="https://github.com/jackelinechristina" target="_blank" rel="noopener noreferrer">GitHub da autora</a></p>
+  </div>
+</footer>
+</div>
+
+<div class="demo" id="demo">
+  <div class="demo-top">
+    <div class="wrap demo-top-in">
+      <div>
+        <h2>Demonstração interativa</h2>
+        <p>Persona fictícia Marina · nada é salvo ou enviado · feche e reabra quantas vezes quiser</p>
+      </div>
+      <div class="search-box">
+        <input id="globalSearch" type="search" placeholder="Buscar na demo: medicamento, código, padrão…" aria-label="Buscar na demonstração">
+        <button class="btn btn-light btn-small" type="button" id="closeDemo">← Voltar à apresentação</button>
+      </div>
+    </div>
+  </div>
+  <div class="demo-shell">
+    <aside class="side">
+      <div class="persona">
+        <div class="avatar" aria-hidden="true">M</div>
+        <div><div class="name">Marina</div><div class="sub">Persona fictícia · dados de demonstração</div></div>
+      </div>
+      <nav class="nav" id="nav" aria-label="Áreas do Segundo Cérebro"></nav>
+      <div class="side-note"><b>Dados fictícios.</b> Esta demo não acessa cofre, conta ou registro real de ninguém e não substitui cuidado médico.</div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const AREAS = [
+  {id:"hoje", label:"Hoje", sub:"O resumo do dia num olhar só: doses, humor, tarefas e o padrão em destaque.", count:"5"},
+  {id:"humor", label:"Humor", sub:"Registro acolhedor de humor e sono, diário e conversa de apoio local — no seu ritmo, sem rótulo.", count:"12 dias"},
+  {id:"medicamentos", label:"Medicamentos", sub:"Um cadastro por medicamento, vários horários, confirmação em um toque e estoque em contagem regressiva.", count:"3"},
+  {id:"organizacao", label:"Organização", sub:"Tarefas por categoria, projetos com progresso e âncoras para o dia ter pontos fixos.", count:"9"},
+  {id:"codigo", label:"Código e estudo", sub:"Cofre de trechos, comandos frequentes, biblioteca básica e trilha de lições uma por vez.", count:"100+"},
+  {id:"pentest", label:"Pentest", sub:"Estudo em laboratório próprio e isolado, uma ferramenta por vez, com escopo e cuidado registrados.", count:"11"},
+  {id:"padroes", label:"Padrões", sub:"Comparações com evidência, contraexemplo, força e incerteza — quem interpreta é você.", count:"3"},
+  {id:"dados", label:"Dados", sub:"Desenho do cofre cifrado, exportação, estados da interface e limites honestos da demo.", count:"JSON"}
+];
+const SEED = {
+  medicamentos:[
+    {nome:"Medicamento A (exemplo)", dose:"1 comprimido", horarios:["08:00","22:00"], estoque:12, porDia:2, status:"manhã confirmada às 08:04", adesao:96},
+    {nome:"Medicamento B (exemplo)", dose:"1 cápsula", horarios:["12:30"], estoque:26, porDia:1, status:"aguardando 12:30", adesao:100},
+    {nome:"Medicamento C (exemplo)", dose:"2 comprimidos", horarios:["22:00"], estoque:18, porDia:2, status:"aguardando 22:00", adesao:92}
+  ],
+  dosesSemana:[{d:"seg",v:100},{d:"ter",v:100},{d:"qua",v:75},{d:"qui",v:100},{d:"sex",v:100},{d:"sáb",v:75},{d:"dom",v:100}],
+  humorDias:[
+    {dia:"seg",humor:6,sono:6.5,energia:5},{dia:"ter",humor:7,sono:7,energia:6},{dia:"qua",humor:5,sono:5.5,energia:4},
+    {dia:"qui",humor:8,sono:7.5,energia:7},{dia:"sex",humor:6,sono:6,energia:5},{dia:"sáb",humor:9,sono:8.5,energia:8},
+    {dia:"dom",humor:7,sono:7,energia:6},{dia:"seg",humor:8,sono:7.5,energia:7},{dia:"ter",humor:6,sono:6,energia:5},
+    {dia:"qua",humor:9,sono:8,energia:9},{dia:"qui",humor:7,sono:7,energia:6},{dia:"sex",humor:8,sono:7.5,energia:7},
+    {dia:"sáb",humor:9,sono:8.5,energia:8},{dia:"dom",humor:8,sono:7.5,energia:7}
+  ],
+  diario:[
+    {quando:"Hoje, 07:40", texto:"Acordei antes do alarme. Café, medicamento e uma página de anotações. Cabeça mais quieta quando escrevo antes de abrir o celular.", tags:["manhã","escrita"]},
+    {quando:"Ontem, 23:10", texto:"Dia puxado de estudo. Travei numa rota, respirei, comparei com o exemplo anterior e destravou. Anotar o passo a passo ajudou.", tags:["código","comparação"]},
+    {quando:"Terça, 21:30", texto:"Sono curto na noite anterior e o dia rendeu menos. Vou testar dormir meia hora mais cedo esta semana, um passo de cada vez.", tags:["sono","teste"]}
+  ],
+  tarefas:[
+    {t:"Revisar rotas do projeto de estudo", s:"Código e estudo · 40 min", pill:"hoje", cls:"", col:"fazendo"},
+    {t:"Providenciar refil do Medicamento A", s:"Medicamentos · estoque para 6 dias", pill:"atenção", cls:"warn", col:"fazer"},
+    {t:"Montar laboratório DVWA local", s:"Pentest · fim de semana", pill:"planejado", cls:"grey", col:"fazer"},
+    {t:"Organizar anotações da semana", s:"Organização · 20 min", pill:"leve", cls:"grey", col:"feito"},
+    {t:"Confirmar dose da manhã", s:"Medicamentos · 08:00", pill:"feito", cls:"", col:"feito"},
+    {t:"Escrever diário da manhã", s:"Humor · 07:40", pill:"feito", cls:"", col:"feito"},
+    {t:"Testar busca na biblioteca de código", s:"Código e estudo · 15 min", pill:"hoje", cls:"indigo", col:"fazendo"},
+    {t:"Separar comandos frequentes por categoria", s:"Código e estudo", pill:"depois", cls:"grey", col:"fazer"},
+    {t:"Revisar cartão de padrão do sono", s:"Padrões · responder ao retorno", pill:"hoje", cls:"indigo", col:"fazendo"}
+  ],
+  projetos:[
+    {t:"Portfólio pessoal", s:"Página de apresentação e projetos", pct:70},
+    {t:"Segundo Cérebro (esta demo)", s:"Áreas categorizadas e padrões", pct:82},
+    {t:"Trilha Python → React", s:"Lições curtas, uma por vez", pct:64},
+    {t:"Laboratório de pentest", s:"Ambiente isolado de estudo", pct:45}
+  ],
+  codigos:[
+    {titulo:"Ler JSON com segurança em Python", lang:"python", cat:"Python", codigo:"import json\n\ndef carregar(caminho):\n    with open(caminho, encoding='utf-8') as arquivo:\n        return json.load(arquivo)"},
+    {titulo:"Try e except de mãos dadas", lang:"python", cat:"Python", codigo:"try:\n    idade = int(input('Sua idade? '))\n    print('idade guardada', idade)\nexcept ValueError:\n    print('isso não é número')"},
+    {titulo:"Classe é molde, objeto é bolo pronto", lang:"python", cat:"Python", codigo:"class Pato:\n    def __init__(self, nome):\n        self.nome = nome\n\n    def falar(self):\n        print(self.nome, 'disse: quá')\n\nvex = Pato('Vex')\nvex.falar()"},
+    {titulo:"Estado e evento no React", lang:"tsx", cat:"React", codigo:"function Contador() {\n  const [pontos, setPontos] = useState(0)\n  return (\n    <button onClick={() => setPontos(pontos + 1)}>\n      Pontos: {pontos}\n    </button>\n  )\n}"},
+    {titulo:"Buscar na API esperando sem travar", lang:"tsx", cat:"React", codigo:"async function buscarCodigos() {\n  const resposta = await fetch('/api/cofre', {\n    credentials: 'include'\n  })\n  return resposta.json()\n}"},
+    {titulo:"Consulta parametrizada, dado não vira comando", lang:"python", cat:"Segurança", codigo:"consulta = 'SELECT * FROM usuarios WHERE email = :email'\nresultado = banco.execute(consulta, {'email': email})"},
+    {titulo:"Comandos frequentes do laboratório", lang:"bash", cat:"Terminal", codigo:"ip a\nss -tulpn\npython3 -m http.server 8000"},
+    {titulo:"Git: foto, mensagem e envio", lang:"bash", cat:"Terminal", codigo:"git add .\ngit commit -m 'Adiciona busca na biblioteca'\ngit push"}
+  ],
+  pentest:[
+    {t:"Laboratório isolado montado", s:"VM sem acesso à rede de casa, só para estudo", estado:"feito"},
+    {t:"DVWA instalado com login de teste", s:"Aplicação vulnerável de propósito, para praticar", estado:"feito"},
+    {t:"Escopo escrito do laboratório", s:"O que pode testar, onde e até onde", estado:"feito"},
+    {t:"Mapear portas do alvo de laboratório", s:"Reconhecimento com Nmap, só no laboratório", estado:"fazendo"},
+    {t:"Estudar injeção SQL no DVWA", s:"Comparar entrada comum e entrada maliciosa", estado:"a fazer"},
+    {t:"Anotar cada ferramenta estudada", s:"Nome, fase, comando básico e cuidado", estado:"a fazer"}
+  ],
+  ferramentas:[
+    {nome:"Nmap", fase:"Reconhecimento", cuidado:"Só em alvo autorizado do laboratório"},
+    {nome:"Burp Suite", fase:"Proxy web", cuidado:"Perfil de navegador separado para teste"},
+    {nome:"Wireshark", fase:"Análise de pacotes", cuidado:"Captura pode conter dado sensível"},
+    {nome:"John the Ripper", fase:"Senhas offline", cuidado:"Só hashes do próprio laboratório"}
+  ],
+  padroes:[
+    {titulo:"Sono curto aparece antes de dias de humor mais baixo", forca:72, suporte:"9 de 12 dias comparados: nas noites abaixo de 6h30, o humor do dia seguinte ficou entre 5 e 6.", contra:"2 dias quebram a regra: sono curto e humor 8, ambos em fim de semana sem compromisso cedo.", incerteza:"Amostra pequena e sem separar dia útil de fim de semana. Associação não é causa."},
+    {titulo:"Escrever no diário de manhã combina com dias mais organizados", forca:58, suporte:"Nos 5 dias com registro antes das 9h, as tarefas concluídas foram 4 ou mais.", contra:"1 dia com diário cedo rendeu pouco: foi o dia do compromisso longo à tarde.", incerteza:"Pode ser o contrário: dias calmos é que deixam tempo para escrever."},
+    {titulo:"Frase repetida no diário: “comparei e destravou”", forca:64, suporte:"Aparece 4 vezes em 3 semanas, sempre depois de travar num problema de código.", contra:"Em 2 registros de travamento, a frase não aparece e o problema continuou no dia seguinte.", incerteza:"Contagem de frase mostra repetição, não prova causa."}
+  ]
+};
+const CODE_SAMPLES = {
+  cofre:"const chave = await derivarChave(senha, sal)\nconst pacote = await crypto.subtle.encrypt(\n  { name: 'AES-GCM', iv },\n  chave,\n  codificar(JSON.stringify(dados))\n)\nawait enviarParaServidor(pacote)",
+  padrao:"cartao = {\n  titulo: 'Sono curto antes de humor mais baixo',\n  sustenta: registrosQueCombinam,\n  contraexemplo: registrosQueQuebram,\n  forca: 0.72,\n  incerteza: 'amostra pequena'\n}",
+  dose:"diasDeEstoque = Math.floor(estoque / dosesPorDia)\nse diasDeEstoque <= 7:\n  avisar('providenciar refil em ' + diasDeEstoque + ' dias')"
+};
+const state = {area:"hoje", confirmados:{}, adiados:{}, feedback:{}, codigoFiltro:"Todos", codigoBusca:"", busca:"", checkin:{humor:8, sono:7.5, energia:7}, tarefasFeitas:{}};
+const main = document.getElementById("main");
+const nav = document.getElementById("nav");
+const toast = document.getElementById("toast");
+let toastTimer = null;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function diasEstoque(m){ return Math.floor(m.estoque / m.porDia); }
+function pill(texto, cls){ return '<span class="pill ' + esc(cls || "") + '">' + esc(texto) + "</span>"; }
+function listItems(items){
+  return '<ul class="list">' + items.map(function(i){
+    return '<li><div><div class="t">' + esc(i.t) + '</div><div class="s">' + esc(i.s) + "</div></div>" + (i.pill ? pill(i.pill, i.cls) : "") + "</li>";
+  }).join("") + "</ul>";
+}
+function lineChart(valores, cor, rotulo){
+  const max = 10, w = 560, h = 170, pad = 18;
+  const pts = valores.map(function(v, i){
+    const x = pad + i * ((w - pad * 2) / (valores.length - 1));
+    const y = h - pad - (v / max) * (h - pad * 2);
+    return [x.toFixed(1), y.toFixed(1)];
+  });
+  const line = pts.map(function(p){ return p.join(","); }).join(" ");
+  const area = pad + "," + (h - pad) + " " + line + " " + (w - pad) + "," + (h - pad);
+  const dots = pts.map(function(p){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="' + cor + '"/>'; }).join("");
+  return '<svg viewBox="0 0 ' + w + " " + h + '" width="100%" height="' + h + '" role="img" aria-label="' + esc(rotulo) + '">' +
+    '<polygon points="' + area + '" fill="' + cor + '" opacity="0.13"/>' +
+    '<polyline points="' + line + '" fill="none" stroke="' + cor + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' + dots + "</svg>";
+}
+function donut(partes){
+  const total = partes.reduce(function(a, p){ return a + p.v; }, 0);
+  let acc = 0;
+  const segs = partes.map(function(p){
+    const start = acc / total * 360;
+    acc += p.v;
+    const end = acc / total * 360;
+    const large = end - start > 180 ? 1 : 0;
+    const r = 74, cx = 90, cy = 90;
+    const x1 = cx + r * Math.sin(start * Math.PI / 180), y1 = cy - r * Math.cos(start * Math.PI / 180);
+    const x2 = cx + r * Math.sin(end * Math.PI / 180), y2 = cy - r * Math.cos(end * Math.PI / 180);
+    return '<path d="M' + cx + " " + cy + " L" + x1.toFixed(1) + " " + y1.toFixed(1) + " A" + r + " " + r + " 0 " + large + " 1 " + x2.toFixed(1) + " " + y2.toFixed(1) + ' Z" fill="' + p.cor + '"/>';
+  }).join("");
+  return '<svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Gráfico de rosca fictício">' + segs +
+    '<circle cx="90" cy="90" r="42" fill="#fff"/><text x="90" y="86" text-anchor="middle" font-size="24" font-weight="900" fill="#101828">' + total + '</text>' +
+    '<text x="90" y="106" text-anchor="middle" font-size="11" fill="#5b6b7f">registros</text></svg>';
+}
+function renderNav(){
+  nav.innerHTML = AREAS.map(function(a){
+    const current = state.area === a.id ? ' aria-current="page"' : "";
+    return '<button type="button" data-area="' + a.id + '"' + current + '><span class="dot" aria-hidden="true"></span>' + esc(a.label) + '<span class="count">' + esc(a.count) + "</span></button>";
+  }).join("");
+  nav.querySelectorAll("button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.area = btn.getAttribute("data-area");
+      state.busca = "";
+      document.getElementById("globalSearch").value = "";
+      render();
+      main.scrollIntoView({block:"start"});
+    });
+  });
+}
+function head(area){
+  return '<div class="main-head"><div><h2>' + esc(area.label) + '</h2><p class="sub">' + esc(area.sub) + '</p></div><span class="badge">dados fictícios</span></div>';
+}
+
+const VIEWS = {
+  hoje:function(){
+    const med = SEED.medicamentos[0];
+    const humor = SEED.humorDias.map(function(d){ return d.humor; });
+    return '<div class="grid grid-4">' +
+      '<div class="card"><div class="stat-label">Humor de hoje</div><div class="stat">8<span class="muted" style="font-size:1.1rem">/10</span></div><div class="delta up">▲ acima da sua média de 7,3</div></div>' +
+      '<div class="card"><div class="stat-label">Sono da noite anterior</div><div class="stat">7h30</div><div class="delta up">dentro da sua faixa boa</div></div>' +
+      '<div class="card"><div class="stat-label">Próxima dose</div><div class="stat">12:30</div><div class="delta">Medicamento B (exemplo)</div></div>' +
+      '<div class="card"><div class="stat-label">Estoque mais curto</div><div class="stat">' + diasEstoque(med) + ' dias</div><div class="delta warn">Medicamento A · providenciar refil</div></div></div>' +
+      '<div class="grid grid-2" style="margin-top:16px">' +
+      '<section class="card"><h3>Humor nos últimos 14 dias</h3>' + lineChart(humor, "#0f766e", "Gráfico fictício de humor em 14 dias") +
+      '<p class="muted">Comparação com o seu próprio normal, sem nota de aprovação: dias baixos aparecem junto do sono curto, e a área Padrões mostra a evidência.</p></section>' +
+      '<section class="card"><h3>Linha do dia (fictícia)</h3><ul class="timeline">' +
+      '<li><div class="when">07:40</div><div class="t"><b>Diário da manhã</b></div><p class="muted">Registro curto antes de abrir o celular.</p></li>' +
+      '<li><div class="when">08:00</div><div class="t"><b>Medicamento A</b></div><p class="muted">Confirmado às 08:04, um toque.</p></li>' +
+      '<li><div class="when">10:00</div><div class="t"><b>Estudo: rotas e SPA</b></div><p class="muted">40 minutos planejados, com pausa no meio.</p></li>' +
+      '<li><div class="when">12:30</div><div class="t"><b>Medicamento B</b></div><p class="muted">Lembrete discreto, sem nome na tela bloqueada.</p></li>' +
+      '<li><div class="when">22:00</div><div class="t"><b>Medicamentos da noite</b></div><p class="muted">A e C, com confirmação separada por dose.</p></li></ul></section></div>' +
+      '<div class="grid grid-2" style="margin-top:16px">' +
+      '<section class="card"><h3>Para hoje</h3>' + listItems(SEED.tarefas.filter(function(t){ return t.col !== "feito"; }).slice(0, 4)) + "</section>" +
+      '<section class="card"><h3>Padrão em destaque</h3><p><b>' + esc(SEED.padroes[0].titulo) + '.</b></p>' +
+      '<div class="strength"><span>Força na amostra</span><span class="bar"><i style="width:72%"></i></span><strong>72%</strong></div>' +
+      '<p class="muted">Com contraexemplo e incerteza na área Padrões, para você comparar antes de concluir qualquer coisa.</p>' +
+      '<div class="feedback"><button class="btn btn-ghost btn-small" type="button" data-goto="padroes">Ver evidência completa</button></div></section></div>';
+  },
+  humor:function(){
+    const humor = SEED.humorDias.map(function(d){ return d.humor; });
+    const sono = SEED.humorDias.map(function(d){ return d.sono; });
+    const rows = SEED.humorDias.slice(-7).map(function(d){
+      return "<tr><td>" + esc(d.dia) + "</td><td>" + d.humor + "/10</td><td>" + String(d.sono).replace(".", ",") + "h</td><td>" + d.energia + "/10</td></tr>";
+    }).join("");
+    return '<div class="grid grid-3">' +
+      '<div class="card"><div class="stat-label">Média de humor · 14 dias</div><div class="stat">7,3</div><div class="delta up">▲ 0,6 sobre a quinzena anterior</div></div>' +
+      '<div class="card"><div class="stat-label">Média de sono</div><div class="stat">7h12</div><div class="delta">faixa mais comum: 7h a 7h30</div></div>' +
+      '<div class="card"><div class="stat-label">Registros no diário</div><div class="stat">18</div><div class="delta up">frase repetida detectada: 4 vezes</div></div></div>' +
+      '<div class="grid grid-2" style="margin-top:16px">' +
+      '<section class="card"><h3>Humor (verde) e sono (índigo)</h3>' + lineChart(humor, "#0f766e", "Humor fictício em 14 dias") + lineChart(sono, "#4f46e5", "Sono fictício em 14 dias") +
+      '<table style="margin-top:10px"><thead><tr><th>Dia</th><th>Humor</th><th>Sono</th><th>Energia</th></tr></thead><tbody>' + rows + "</tbody></table></section>" +
+      '<section class="card"><h3>Check-in de agora (demo)</h3><p class="muted">Arraste e salve: na versão pessoal, isso vira registro com horário e entra nas comparações.</p>' +
+      '<div class="range-row"><label for="ckHumor">Humor</label><input id="ckHumor" type="range" min="0" max="10" step="1" value="' + state.checkin.humor + '"><output id="ckHumorOut">' + state.checkin.humor + '/10</output></div>' +
+      '<div class="range-row"><label for="ckSono">Sono (h)</label><input id="ckSono" type="range" min="3" max="11" step="0.5" value="' + state.checkin.sono + '"><output id="ckSonoOut">' + String(state.checkin.sono).replace(".", ",") + 'h</output></div>' +
+      '<div class="range-row"><label for="ckEnergia">Energia</label><input id="ckEnergia" type="range" min="0" max="10" step="1" value="' + state.checkin.energia + '"><output id="ckEnergiaOut">' + state.checkin.energia + '/10</output></div>' +
+      '<button class="btn btn-primary btn-small" type="button" id="saveCheckin">Salvar check-in na demo</button>' +
+      '<h3 style="margin-top:26px">Conversa de apoio (exemplo)</h3><div class="chat">' +
+      '<div class="msg user">Hoje travei num código e fiquei irritada comigo.</div>' +
+      '<div class="msg bot">Acontece. Quer comparar com a última vez que você travou? Naquela, você escreveu “comparei e destravou” depois de olhar o exemplo anterior. Um passo pequeno agora: reler só o trecho que funcionou.</div>' +
+      '<div class="msg user">Vou tentar isso.</div>' +
+      '<div class="msg bot">Boa. Se quiser, registro esse momento no diário para a gente comparar depois.</div></div>' +
+      '<p class="muted" style="margin-top:12px">Na versão pessoal, essa conversa roda com regras locais no aparelho: o diário não é enviado para nenhuma API.</p></section></div>' +
+      '<section class="card" style="margin-top:16px"><h3>Diário (fictício)</h3><ul class="timeline">' +
+      SEED.diario.map(function(d){
+        return '<li><div class="when">' + esc(d.quando) + "</div><p>" + esc(d.texto) + '</p><div class="chip-row">' +
+          d.tags.map(function(t){ return '<span class="chip">' + esc(t) + "</span>"; }).join("") + "</div></li>";
+      }).join("") + "</ul></section>";
+  },
+  medicamentos:function(){
+    const cards = SEED.medicamentos.map(function(m, idx){
+      const dias = diasEstoque(m);
+      const confirmado = state.confirmados[idx];
+      const adiado = state.adiados[idx];
+      return '<section class="card"><div class="code-head"><h3>' + esc(m.nome) + "</h3>" + pill(m.adesao + "% de adesão", m.adesao >= 95 ? "" : "warn") + "</div>" +
+        '<p class="muted">' + esc(m.dose) + " · " + m.horarios.map(esc).join(" e ") + " · " + m.porDia + (m.porDia > 1 ? " doses por dia" : " dose por dia") + "</p>" +
+        '<div class="stat" style="margin-top:14px">' + dias + ' <span class="muted" style="font-size:1rem">dias de estoque</span></div>' +
+        '<p class="muted">' + m.estoque + " unidades restantes · contagem por dose registrada</p>" +
+        '<div class="bar' + (dias <= 7 ? " low" : "") + '"><i style="width:' + Math.min(100, dias * 4) + '%"></i></div>' +
+        (dias <= 7 ? '<p style="margin-top:10px">' + pill("hora de providenciar o refil", "warn") + "</p>" : "") +
+        '<p class="muted" style="margin-top:12px">Hoje: ' + esc(confirmado ? "dose confirmada agora na demo" : adiado ? "lembrete adiado por 15 minutos na demo" : m.status) + "</p>" +
+        '<div class="feedback"><button class="btn btn-primary btn-small" type="button" data-confirm="' + idx + '">' + (confirmado ? "Confirmado ✓" : "Confirmar dose") + "</button>" +
+        '<button class="btn btn-ghost btn-small" type="button" data-snooze="' + idx + '">Adiar 15 min</button></div></section>';
+    }).join("");
+    const barras = SEED.dosesSemana.map(function(d){
+      return '<div style="text-align:center;flex:1"><div class="spark" style="height:86px"><i style="height:' + d.v + '%"></i></div><div class="muted" style="font-size:.82rem;margin-top:6px">' + esc(d.d) + "<br><b>" + d.v + "%</b></div></div>";
+    }).join("");
+    return '<p class="muted" style="margin-bottom:16px;max-width:52rem">Um cadastro por medicamento, com vários horários no mesmo dia. O lembrete é adaptativo, a confirmação é um toque e o estoque cai por dose registrada — o app nunca inventa orientação de dose, só lembra o que você cadastrou.</p>' +
+      '<div class="grid grid-3">' + cards + "</div>" +
+      '<div class="grid grid-2" style="margin-top:16px">' +
+      '<section class="card"><h3>Doses confirmadas na semana</h3><div style="display:flex;gap:10px">' + barras + '</div><p class="muted" style="margin-top:12px">Atrasos viram padrão para ajustar o lembrete, sem culpa e sem sermão.</p></section>' +
+      '<section class="card"><h3>Como o lembrete se comporta</h3>' + listItems([
+        {t:"Na hora certa, um toque", s:"Confirmar, adiar 15 minutos ou pular com registro", pill:"1 toque", cls:""},
+        {t:"Tela bloqueada discreta", s:"Aviso sem nome do medicamento, se você preferir", pill:"privado", cls:"indigo"},
+        {t:"Sem resposta, ele insiste com calma", s:"Escalada suave definida por você, sem spam", pill:"adaptativo", cls:"grey"},
+        {t:"Estoque em contagem regressiva", s:"Aviso aos 7, 6, 5 dias até o refil", pill:"estoque", cls:"warn"}
+      ]) + "</section></div>";
+  },
+  organizacao:function(){
+    const cols = [{id:"fazer", t:"Para fazer"},{id:"fazendo", t:"Fazendo"},{id:"feito", t:"Feito"}];
+    const board = cols.map(function(c){
+      const items = SEED.tarefas.filter(function(t){ return t.col === c.id; });
+      return '<div class="kanban-col"><h4>' + esc(c.t) + " · " + items.length + "</h4>" + items.map(function(t){
+        return '<div class="task-card"><div class="t">' + esc(t.t) + '</div><div class="s">' + esc(t.s) + '</div><div style="margin-top:9px">' + pill(t.pill, t.cls) + "</div></div>";
+      }).join("") + "</div>";
+    }).join("");
+    return '<div class="grid grid-4">' +
+      '<div class="card"><div class="stat-label">Tarefas abertas</div><div class="stat">6</div><div class="delta">3 para hoje</div></div>' +
+      '<div class="card"><div class="stat-label">Projetos ativos</div><div class="stat">4</div><div class="delta up">2 acima de 65%</div></div>' +
+      '<div class="card"><div class="stat-label">Âncoras do dia</div><div class="stat">6</div><div class="delta">próxima: almoço 12:30</div></div>' +
+      '<div class="card"><div class="stat-label">Caixa de entrada</div><div class="stat">2</div><div class="delta warn">ideias para categorizar</div></div></div>' +
+      '<section class="card" style="margin-top:16px"><h3>Quadro de tarefas por estado</h3><div class="kanban">' + board + "</div></section>" +
+      '<div class="grid grid-2" style="margin-top:16px">' +
+      '<section class="card"><h3>Projetos em andamento</h3><div class="grid" style="gap:18px">' +
+      SEED.projetos.map(function(p){
+        return '<div><div class="t"><b>' + esc(p.t) + '</b></div><p class="muted">' + esc(p.s) + " · " + p.pct + '%</p><div class="bar"><i style="width:' + p.pct + '%"></i></div></div>';
+      }).join("") + "</div></section>" +
+      '<section class="card"><h3>Âncoras do dia</h3><p class="muted" style="margin-bottom:13px">Horários de referência definidos por você, para o dia ter pontos fixos mesmo quando a cabeça está cheia:</p>' +
+      listItems([
+        {t:"Luz da manhã", s:"Depois de levantar", pill:"07:30", cls:""},
+        {t:"Medicamento da manhã", s:"Depois do café", pill:"08:00", cls:""},
+        {t:"Almoço e dose do meio-dia", s:"Pausa de verdade, sem tela", pill:"12:30", cls:"indigo"},
+        {t:"Bloco de estudo", s:"Uma lição por vez", pill:"16:00", cls:"grey"},
+        {t:"Diminuir luz e tela", s:"Depois do banho", pill:"22:30", cls:"warn"}
+      ]) + "</section></div>";
+  },
+  codigo:function(){
+    const cats = ["Todos","Python","React","Segurança","Terminal"];
+    const termo = state.codigoBusca.trim().toLowerCase();
+    const filtrados = SEED.codigos.filter(function(c){
+      const okCat = state.codigoFiltro === "Todos" || c.cat === state.codigoFiltro;
+      const okBusca = !termo || (c.titulo + " " + c.codigo + " " + c.cat).toLowerCase().indexOf(termo) >= 0;
+      return okCat && okBusca;
+    });
+    const cards = filtrados.length ? filtrados.map(function(c){
+      const idx = SEED.codigos.indexOf(c);
+      return '<section class="card"><div class="code-head"><h3>' + esc(c.titulo) + '</h3><button class="btn btn-ghost btn-small" type="button" data-copy="' + idx + '">Copiar</button></div>' +
+        '<div style="margin:8px 0 2px">' + pill(c.cat, "indigo") + ' <span class="muted mono" style="font-size:.82rem">' + esc(c.lang) + "</span></div><pre>" + esc(c.codigo) + "</pre></section>";
+    }).join("") : '<div class="empty"><b>Nada encontrado por aqui</b>Experimente outro termo ou limpe o filtro — a biblioteca continua guardada, só não combinou com essa busca.</div>';
+    return '<section class="card" style="margin-bottom:16px"><h3>Trilha de estudo (fictícia)</h3><div class="chip-row">' +
+      ["Python: funções","listas e dicionários","try/except","classes","JSON","APIs e HTTP","SQL","hash × cifra","Git","React: estado","props","eventos","useEffect","async/await","rotas e SPA"].map(function(t, i){
+        return '<span class="chip">' + (i < 14 ? "✓ " : "→ ") + esc(t) + "</span>";
+      }).join("") + '</div><div class="bar" style="margin-top:16px"><i style="width:93%"></i></div><p class="muted" style="margin-top:9px">14 de 15 lições · próxima: rotas e SPA, no ritmo de quem está aprendendo.</p></section>' +
+      '<input class="search-input" id="codeSearch" type="search" placeholder="Buscar trecho, comando ou conceito…" value="' + esc(state.codigoBusca) + '" aria-label="Buscar na biblioteca de código">' +
+      '<div class="filters" role="group" aria-label="Filtrar por categoria">' + cats.map(function(c){
+        return '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (state.codigoFiltro === c) + '">' + esc(c) + "</button>";
+      }).join("") + "</div>" +
+      '<p class="muted" style="margin-bottom:14px">' + filtrados.length + " de " + SEED.codigos.length + " trechos em destaque · a biblioteca completa tem 100 códigos básicos em Python, cada um com nome, descrição fácil e botão de copiar.</p>" +
+      '<div class="grid grid-2">' + cards + "</div>";
+  },
+  pentest:function(){
+    const marks = {"feito":"✓","fazendo":"…","a fazer":"○"};
+    const cls = {"feito":"","fazendo":"doing","a fazer":"todo"};
+    return '<div class="notice" role="note" style="margin-bottom:16px"><span aria-hidden="true">⚠</span><p><strong>Só laboratório próprio.</strong> Esta área organiza estudo em ambiente isolado e autorizado, com escopo escrito. Nada aqui é ferramenta para testar sistema dos outros.</p></div>' +
+      '<div class="grid grid-3">' +
+      '<div class="card"><div class="stat-label">Passos do laboratório</div><div class="stat">3/6</div><div class="bar indigo"><i style="width:50%"></i></div></div>' +
+      '<div class="card"><div class="stat-label">Ferramentas anotadas</div><div class="stat">4</div><div class="delta">uma por vez, com cuidado</div></div>' +
+      '<div class="card"><div class="stat-label">Escopo</div><div class="stat">VM</div><div class="delta up">isolada da rede de casa</div></div></div>' +
+      '<div class="grid grid-2" style="margin-top:16px">' +
+      '<section class="card"><h3>Checklist do laboratório (fictício)</h3><ul class="check-list">' +
+      SEED.pentest.map(function(p){
+        return '<li><span class="mark ' + cls[p.estado] + '" aria-hidden="true">' + marks[p.estado] + '</span><div><div class="t">' + esc(p.t) + '</div><div class="s">' + esc(p.s) + " · " + esc(p.estado) + "</div></div></li>";
+      }).join("") + "</ul></section>" +
+      '<section class="card"><h3>Ferramentas em estudo</h3>' + listItems(SEED.ferramentas.map(function(f){
+        return {t:f.nome, s:f.fase + " · cuidado: " + f.cuidado, pill:f.fase, cls:"indigo"};
+      })) + '<p class="muted" style="margin-top:14px">Método: você traz o nome da ferramenta e o app organiza fase, comando básico e cuidado antes de rodar qualquer coisa.</p></section></div>';
+  },
+  padroes:function(){
+    const cards = SEED.padroes.map(function(p, idx){
+      const fb = state.feedback[idx];
+      return '<section class="card"><div class="code-head"><h3>' + esc(p.titulo) + "</h3>" + pill("força " + p.forca + "%", "indigo") + "</div>" +
+        '<div class="evidence-cols"><div class="evidence-box for"><h4>O que sustenta</h4><p>' + esc(p.suporte) + '</p></div>' +
+        '<div class="evidence-box against"><h4>Contraexemplo</h4><p>' + esc(p.contra) + "</p></div></div>" +
+        '<div class="strength"><span>Força na amostra</span><span class="bar"><i style="width:' + p.forca + '%"></i></span><strong>' + p.forca + "%</strong></div>" +
+        '<p class="muted"><b>Incerteza:</b> ' + esc(p.incerteza) + "</p>" +
+        '<div class="feedback"><span class="q">' + (fb ? "Seu retorno: <b>" + esc(fb) + "</b> — ele calibra a próxima comparação." : "Isso combina com o que você percebe?") + "</span>" +
+        '<button class="btn btn-ghost btn-small" type="button" data-feedback="' + idx + '" data-value="faz sentido">Faz sentido</button>' +
+        '<button class="btn btn-ghost btn-small" type="button" data-feedback="' + idx + '" data-value="não combina">Não combina</button>' +
+        '<button class="btn btn-ghost btn-small" type="button" data-feedback="' + idx + '" data-value="quero mais dados">Quero mais dados</button></div></section>';
+    }).join("");
+    return '<p class="muted" style="margin-bottom:16px;max-width:54rem">Comparar acalma mais do que concluir: cada padrão mostra evidência, contraexemplo, força e incerteza — e espera o seu retorno antes de virar certeza. Responda a um cartão e veja a calibração acontecer.</p>' +
+      '<div class="grid grid-2" style="margin-bottom:16px">' +
+      '<section class="card"><h3>Registros por área (fictício)</h3><div class="donut-wrap">' +
+      donut([{v:42,cor:"#0f766e"},{v:28,cor:"#4f46e5"},{v:18,cor:"#f59e0b"},{v:12,cor:"#94a3b8"}]) +
+      '<div class="legend"><span><i style="background:#0f766e"></i>Humor e sono · 42</span><span><i style="background:#4f46e5"></i>Código e estudo · 28</span><span><i style="background:#f59e0b"></i>Medicamentos · 18</span><span><i style="background:#94a3b8"></i>Organização · 12</span></div></div></section>' +
+      '<section class="card"><h3>Frases que se repetem no diário</h3><div class="chip-row">' +
+      [["“comparei e destravou”",4],["“cabeça mais quieta”",3],["“um passo de cada vez”",3],["“sono curto”",5],["“anotar ajudou”",3]].map(function(f){
+        return '<span class="chip">' + esc(f[0]) + " <b>×" + f[1] + "</b></span>";
+      }).join("") + '</div><p class="muted" style="margin-top:14px">Repetição de frase é medida exata, separada da semelhança de sentido. O app mostra as duas sem misturar.</p>' +
+      '<div class="matrix" aria-hidden="true"><i class="self"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l2"></i><i class="l4"></i><i class="self"></i><i class="l3"></i><i class="l5"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="self"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i><i class="l3"></i></div>' +
+      '<p class="muted" style="margin-top:9px;font-size:.88rem">Matriz de semelhança entre dias.</p></section></div>' +
+      '<div class="grid">' + cards + "</div>";
+  },
+  dados:function(){
+    return '<div class="grid grid-2">' +
+      '<section class="card"><h3>Como o cofre pessoal é desenhado</h3>' + listItems([
+        {t:"Cifra no aparelho", s:"AES-256-GCM com chave derivada da senha por PBKDF2", pill:"AES-256-GCM", cls:""},
+        {t:"Senha nunca sai do aparelho", s:"O servidor guarda só o pacote cifrado e a prova derivada", pill:"zero conhecimento", cls:"indigo"},
+        {t:"Sincronização cifrada", s:"O mesmo cofre no celular e no computador, via PWA", pill:"PWA", cls:"grey"},
+        {t:"Diário sem API externa", s:"A conversa de apoio roda com regras locais", pill:"local", cls:"grey"},
+        {t:"Backup com senha própria", s:"Exportação cifrada separada da senha do cofre", pill:"exportável", cls:"warn"}
+      ]) + "</section>" +
+      '<section class="card"><h3>Dados desta demonstração</h3>' +
+      '<p class="muted">Tudo o que você viu é fictício e vive só nesta página: nada é enviado, salvo ou sincronizado. Baixe o pacote de exemplo para inspecionar o formato:</p>' +
+      '<div class="feedback"><button class="btn btn-primary btn-small" type="button" id="downloadSeed">Baixar dados fictícios (JSON)</button>' +
+      '<button class="btn btn-ghost btn-small" type="button" id="resetDemo">Reiniciar a demo</button></div>' +
+      '<p class="muted" style="margin-top:14px">Limites honestos: protótipo de portfólio, não produto multiusuário. A versão pessoal continua privada, com cofre próprio — esta página não acessa nenhum dado real e não substitui cuidado médico.</p></section></div>' +
+      '<div class="grid grid-3" style="margin-top:16px">' +
+      '<section class="card"><h3>Estado: carregando</h3><div class="skeleton" aria-hidden="true"><i style="width:72%"></i><i style="width:94%"></i><i style="width:58%"></i><i style="width:84%"></i></div><p class="muted" style="margin-top:12px">Esqueleto enquanto o dado chega, em vez de tela branca.</p></section>' +
+      '<section class="card"><h3>Estado: vazio</h3><div class="empty"><b>Nada por aqui ainda</b>Quando você registrar o primeiro item, ele aparece nesta área.</div></section>' +
+      '<section class="card"><h3>Estado: erro</h3><div class="notice" role="note"><span aria-hidden="true">⚠</span><p><strong>Não consegui buscar agora.</strong> Seus dados continuam guardados; tente de novo em instantes.</p></div>' +
+      '<div class="feedback"><button class="btn btn-ghost btn-small" type="button" id="retryDemo">Tentar de novo</button></div></section></div>';
+  },
+  busca:function(){
+    const termo = state.busca.trim().toLowerCase();
+    const achados = [];
+    SEED.medicamentos.forEach(function(m){ achados.push({area:"medicamentos", rotulo:"Medicamentos", t:m.nome, s:m.dose + " · " + m.horarios.join(" e ") + " · " + diasEstoque(m) + " dias de estoque"}); });
+    SEED.codigos.forEach(function(c){ achados.push({area:"codigo", rotulo:"Código e estudo", t:c.titulo, s:c.cat + " · " + c.lang}); });
+    SEED.tarefas.forEach(function(t){ achados.push({area:"organizacao", rotulo:"Organização", t:t.t, s:t.s}); });
+    SEED.padroes.forEach(function(p){ achados.push({area:"padroes", rotulo:"Padrões", t:p.titulo, s:"força " + p.forca + "% na amostra fictícia"}); });
+    SEED.diario.forEach(function(d){ achados.push({area:"humor", rotulo:"Humor", t:d.quando, s:d.texto}); });
+    SEED.ferramentas.forEach(function(f){ achados.push({area:"pentest", rotulo:"Pentest", t:f.nome, s:f.fase + " · " + f.cuidado}); });
+    const filtrados = achados.filter(function(a){ return (a.t + " " + a.s + " " + a.rotulo).toLowerCase().indexOf(termo) >= 0; });
+    const corpo = filtrados.length ? '<ul class="list">' + filtrados.map(function(a){
+      return '<li><div><div class="t">' + esc(a.t) + '</div><div class="s">' + esc(a.s) + '</div></div><button class="btn btn-ghost btn-small" type="button" data-goto="' + a.area + '">' + esc(a.rotulo) + " →</button></li>";
+    }).join("") + "</ul>" : '<div class="empty"><b>Nada encontrado para “' + esc(state.busca) + '”</b>Experimente “medicamento”, “código”, “sono” ou “padrão”. A busca olha todas as áreas da demo.</div>';
+    return '<p class="muted" style="margin-bottom:16px">' + filtrados.length + (filtrados.length === 1 ? " resultado" : " resultados") + " em todas as áreas, só com dados fictícios.</p>" +
+      '<section class="card">' + corpo + "</section>";
+  }
+};
+
+function bindActions(){
+  main.querySelectorAll("[data-confirm]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.confirmados[btn.getAttribute("data-confirm")] = true;
+      showToast("Dose confirmada na demonstração. Nada foi salvo de verdade.");
+      render();
+    });
+  });
+  main.querySelectorAll("[data-snooze]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.adiados[btn.getAttribute("data-snooze")] = true;
+      showToast("Lembrete adiado por 15 minutos, só na demo.");
+      render();
+    });
+  });
+  main.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      const code = SEED.codigos[Number(btn.getAttribute("data-copy"))].codigo;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function(){ showToast("Código copiado."); }, function(){ showToast("Não consegui copiar automaticamente."); });
+      } else {
+        showToast("Selecione o trecho e copie manualmente.");
+      }
+    });
+  });
+  main.querySelectorAll("[data-feedback]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.feedback[btn.getAttribute("data-feedback")] = btn.getAttribute("data-value");
+      showToast("Retorno registrado na demo: " + btn.getAttribute("data-value") + ".");
+      render();
+    });
+  });
+  main.querySelectorAll("[data-goto]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.area = btn.getAttribute("data-goto");
+      state.busca = "";
+      document.getElementById("globalSearch").value = "";
+      render();
+      main.scrollIntoView({block:"start"});
+    });
+  });
+  main.querySelectorAll("[data-cat]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.codigoFiltro = btn.getAttribute("data-cat");
+      render();
+      const input = document.getElementById("codeSearch");
+      if (input) input.focus();
+    });
+  });
+  const codeSearch = document.getElementById("codeSearch");
+  if (codeSearch) codeSearch.addEventListener("input", function(){
+    state.codigoBusca = codeSearch.value;
+    const pos = codeSearch.selectionStart;
+    render();
+    const novo = document.getElementById("codeSearch");
+    if (novo) { novo.focus(); novo.setSelectionRange(pos, pos); }
+  });
+  [["ckHumor","ckHumorOut","humor","/10"],["ckSono","ckSonoOut","sono","h"],["ckEnergia","ckEnergiaOut","energia","/10"]].forEach(function(cfg){
+    const input = document.getElementById(cfg[0]);
+    const out = document.getElementById(cfg[1]);
+    if (input && out) input.addEventListener("input", function(){
+      state.checkin[cfg[2]] = Number(input.value);
+      out.textContent = String(input.value).replace(".", ",") + cfg[3];
+    });
+  });
+  const save = document.getElementById("saveCheckin");
+  if (save) save.addEventListener("click", function(){
+    showToast("Check-in salvo na demo: humor " + state.checkin.humor + "/10, sono " + String(state.checkin.sono).replace(".", ",") + "h, energia " + state.checkin.energia + "/10.");
+  });
+  const dl = document.getElementById("downloadSeed");
+  if (dl) dl.addEventListener("click", function(){
+    const blob = new Blob([JSON.stringify({persona:"Marina (fictícia)", aviso:"Dados inventados para demonstração de portfólio.", dados:SEED}, null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "segundo-cerebro-dados-ficticios.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Arquivo de dados fictícios baixado.");
+  });
+  const reset = document.getElementById("resetDemo");
+  if (reset) reset.addEventListener("click", function(){
+    state.confirmados = {}; state.adiados = {}; state.feedback = {};
+    state.codigoFiltro = "Todos"; state.codigoBusca = ""; state.busca = "";
+    document.getElementById("globalSearch").value = "";
+    showToast("Demo reiniciada, do jeitinho que começou.");
+    render();
+  });
+  const retry = document.getElementById("retryDemo");
+  if (retry) retry.addEventListener("click", function(){
+    showToast("Na demo está tudo bem: nenhum dado real foi buscado.");
+  });
+}
+function render(){
+  renderNav();
+  if (state.busca.trim()) {
+    main.innerHTML = '<div class="main-head"><div><h2>Busca na demonstração</h2><p class="sub">Resultados de todas as áreas para “' + esc(state.busca) + '”.</p></div><span class="badge">dados fictícios</span></div>' +
+      VIEWS.busca() + '<p class="footer-note">Segundo Cérebro — demonstração de portfólio com dados fictícios. Não substitui cuidado médico.</p>';
+  } else {
+    const area = AREAS.filter(function(a){ return a.id === state.area; })[0];
+    main.innerHTML = head(area) + VIEWS[area.id]() +
+      '<p class="footer-note">Segundo Cérebro — demonstração de portfólio com dados fictícios. Não substitui cuidado médico.</p>';
+  }
+  bindActions();
+}
+function openDemo(){
+  document.getElementById("landing").classList.add("hidden");
+  document.getElementById("demo").classList.add("open");
+  render();
+  window.scrollTo(0, 0);
+}
+function closeDemo(){
+  document.getElementById("demo").classList.remove("open");
+  document.getElementById("landing").classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("[data-open-demo]").forEach(function(btn){
+  btn.addEventListener("click", openDemo);
+});
+document.getElementById("closeDemo").addEventListener("click", closeDemo);
+document.getElementById("globalSearch").addEventListener("input", function(event){
+  state.busca = event.target.value;
+  render();
+});
+const codePreview = document.getElementById("codePreview");
+codePreview.textContent = CODE_SAMPLES.cofre;
+document.querySelectorAll("[data-code-tab]").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll("[data-code-tab]").forEach(function(t){ t.setAttribute("aria-selected", "false"); });
+    tab.setAttribute("aria-selected", "true");
+    codePreview.textContent = CODE_SAMPLES[tab.getAttribute("data-code-tab")];
+  });
+});
+function animateCount(el){
+  const target = Number(el.getAttribute("data-count"));
+  const start = performance.now();
+  const dur = 1100;
+  function step(now){
+    const p = Math.min(1, (now - start) / dur);
+    el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  const cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) { animateCount(entry.target); cio.unobserve(entry.target); }
+    });
+  }, {threshold:0.4});
+  document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+} else {
+  document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  document.querySelectorAll("[data-count]").forEach(function(el){ el.textContent = el.getAttribute("data-count"); });
+}
+</script>
+</body>
+</html>
